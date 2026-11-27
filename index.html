@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6e6da">
+<meta name="format-detection" content="telephone=no">
+<title>Барои Марҷона ❤️</title>
+<meta name="description" content="Мактуби самимӣ барои Марҷона">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cpath d='M50 88C20 64 4 44 4 26 4 12 15 3 28 3c9 0 18 5 22 14C54 8 63 3 72 3c13 0 24 9 24 23 0 18-16 38-46 62z' fill='%23a82a45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf3e9; --blush:#f3d3cf; --rose:#e7a4ad;
+  --wine:#6d1a2c; --wine2:#4a0f1d;
+  --gold:#c9a45c; --gold2:#f0d9a0;
+  --ink:#5a1727; --ink-soft:rgba(90,23,39,.78);
+  --card:rgba(255,250,244,.52); --card-line:rgba(201,164,92,.55);
+  --f:'Cormorant Garamond','Cormorant','Georgia','Times New Roman',serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+body.night{
+  --ink:#fdf0e4; --ink-soft:rgba(253,240,228,.85);
+  --card:rgba(60,8,20,.38); --card-line:rgba(240,217,160,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#f4e1d4}
+body{font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:color 1.6s}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;touch-action:manipulation}
+
+/* ---------- Фонҳо ---------- */
+.bg{position:fixed;inset:0;z-index:0;transition:opacity 2.2s ease}
+.bg-day{background:
+  radial-gradient(ellipse 70% 50% at 18% 8%,#fffaf2 0%,transparent 60%),
+  radial-gradient(ellipse 70% 55% at 88% 92%,#f1bfc3 0%,transparent 62%),
+  radial-gradient(ellipse 50% 40% at 90% 10%,rgba(240,217,160,.55) 0%,transparent 70%),
+  linear-gradient(160deg,#fbf3e9 0%,#f7e0d4 55%,#efcac9 100%)}
+.bg-night{opacity:0;background:
+  radial-gradient(ellipse 80% 60% at 50% 36%,#962342 0%,#5c1124 40%,#2b0711 78%,#1a0309 100%)}
+body.night .bg-night{opacity:1}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bokeh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.75),rgba(255,226,160,0) 70%);filter:blur(2px);animation:floaty var(--t) ease-in-out infinite alternate;opacity:.55}
+@keyframes floaty{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(var(--dx),var(--dy),0) scale(1.25)}}
+.vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(90,20,35,.16) 100%);transition:background 2s}
+body.night .vignette{background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.45) 100%)}
+.frame{position:fixed;inset:9px;z-index:5;pointer-events:none;border:1px solid rgba(201,164,92,.6);border-radius:22px;transition:border-color 2s}
+.frame::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,164,92,.28);border-radius:17px}
+body.night .frame{border-color:rgba(240,217,160,.55)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#flash{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,rgba(255,232,178,.85),rgba(255,214,150,.25) 45%,transparent 70%)}
+#flash.on{animation:flash 1.7s ease-out}
+@keyframes flash{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+
+/* ---------- Экранҳо ---------- */
+.screen{position:fixed;inset:0;z-index:2;display:flex;overflow-y:auto;overflow-x:hidden;
+  padding:calc(env(safe-area-inset-top) + 62px) 24px calc(env(safe-area-inset-bottom) + 56px);
+  opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06);filter:blur(14px);
+  transition:opacity 1.1s ease,transform 1.7s var(--ease),filter 1.1s ease,visibility 0s 1.7s;
+  -webkit-overflow-scrolling:touch}
+.screen.active{opacity:1;visibility:visible;pointer-events:auto;transform:none;filter:none;
+  transition:opacity 1.5s ease .55s,transform 1.9s var(--ease) .55s,filter 1.5s ease .55s,visibility 0s .55s}
+.inner{margin:auto;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+.rise{opacity:0}
+.screen.active .rise{animation:rise 1.5s var(--ease) both;animation-delay:calc(.95s + var(--i,0) * .32s)}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- Тугмаҳо ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+  min-height:54px;padding:14px 38px;border-radius:999px;
+  font-family:var(--f);font-weight:700;font-size:1.2rem;letter-spacing:.05em;color:var(--gold2);
+  background:linear-gradient(135deg,#9a2540 0%,#6d1a2c 55%,#4f1020 100%);
+  border:1px solid rgba(240,217,160,.85);
+  box-shadow:0 10px 28px rgba(109,26,44,.38),inset 0 1px 0 rgba(255,236,190,.35);
+  transition:transform .35s var(--ease),box-shadow .35s,opacity .5s}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,236,190,.45),transparent);transform:skewX(-20deg);animation:shine 4.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-70%}100%{left:140%}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(109,26,44,.46),inset 0 1px 0 rgba(255,236,190,.4)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;pointer-events:none}
+.btn:focus-visible,.snd:focus-visible,.choice:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+/* ---------- Экрани 1: конверт ---------- */
+.name{font-weight:500;font-style:italic;font-size:clamp(3rem,15vw,4.8rem);line-height:1.05;color:var(--wine);
+  text-shadow:0 2px 24px rgba(240,217,160,.8)}
+.lead{font-size:clamp(1.28rem,5.2vw,1.55rem);line-height:1.5;max-width:22em;color:var(--ink-soft);font-weight:500;margin:6px 0 26px}
+.envelope{--w:min(74vw,330px,50vh);position:relative;width:var(--w);height:calc(var(--w)*.66);margin:calc(var(--w)*.36) 0 26px;perspective:1100px;cursor:pointer}
+.env-glow{position:absolute;inset:-30%;background:radial-gradient(circle,rgba(255,214,150,.65),transparent 62%);opacity:.6;animation:glowp 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes glowp{50%{opacity:1;transform:scale(1.08)}}
+.env-back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(180deg,#8d2238,#651527);box-shadow:0 22px 40px rgba(90,20,35,.35),0 4px 10px rgba(90,20,35,.3)}
+.env-letter{position:absolute;left:7%;right:7%;top:7%;bottom:7%;z-index:2;border-radius:4px;
+  background:linear-gradient(180deg,#fffaf2,#f7ead9);box-shadow:0 2px 8px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:transform 1.5s var(--ease) .5s;border:1px solid rgba(201,164,92,.5)}
+.env-letter b{font-style:italic;font-weight:600;font-size:calc(var(--w)*.1);color:var(--wine)}
+.env-letter svg{width:calc(var(--w)*.07);height:auto;color:#b02a47}
+.env-letter span{display:block;height:2px;width:56%;background:rgba(201,164,92,.5);border-radius:2px}
+.env-letter span+span{width:42%}
+.pk{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pk i{position:absolute;inset:0;border-radius:8px}
+.pk .l{background:linear-gradient(100deg,#a02a43,#7c1c31);clip-path:polygon(0 0,53% 55%,0 100%)}
+.pk .r{background:linear-gradient(260deg,#a02a43,#7c1c31);clip-path:polygon(100% 0,47% 55%,100% 100%)}
+.pk .b{background:linear-gradient(0deg,#8a2036,#a62c47);clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:top center;
+  background:linear-gradient(180deg,#b3304d,#8e2239);clip-path:polygon(0 0,100% 0,50% 100%);
+  transition:transform 1s var(--ease),z-index 0s .5s,background 1s}
+.seal{position:absolute;left:50%;top:56%;z-index:5;width:calc(var(--w)*.17);height:calc(var(--w)*.17);margin:calc(var(--w)*-.085) 0 0 calc(var(--w)*-.085);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fbe9b8,#c9a45c 55%,#9a7632);display:grid;place-items:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .6s var(--ease),opacity .5s;animation:beat 2.2s ease-in-out infinite}
+.seal svg{width:52%;color:#7a1a30}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1;background:linear-gradient(0deg,#b3304d,#9a2640)}
+.envelope.open .env-letter{transform:translateY(-56%) scale(1.04)}
+.envelope.open .seal{transform:scale(0) rotate(180deg);opacity:0}
+.envelope.open .env-glow{opacity:1}
+@keyframes beat{0%,100%{scale:1}50%{scale:1.1}}
+
+/* ---------- Экранҳои матн ---------- */
+.kicker{font-weight:700;font-size:.92rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;padding-left:.32em}
+body.night .kicker{color:var(--gold2)}
+.orn{display:flex;align-items:center;gap:12px;color:var(--gold);width:min(220px,60%);margin:0 auto 16px}
+.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.orn i:last-child{background:linear-gradient(270deg,transparent,currentColor)}
+.orn svg{width:15px;height:auto;flex:none;animation:beat 2.4s ease-in-out infinite}
+.card{position:relative;width:100%;padding:clamp(28px,7vw,52px) clamp(22px,6vw,48px);border-radius:30px;
+  background:var(--card);border:1px solid var(--card-line);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 24px 60px rgba(109,26,44,.16),inset 0 1px 0 rgba(255,255,255,.55);cursor:default}
+.card::before,.card::after{content:"";position:absolute;width:30px;height:30px;border:1.5px solid var(--gold);opacity:.75}
+.card::before{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
+.card::after{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.card p{font-size:clamp(1.28rem,5.3vw,1.62rem);line-height:1.62;font-weight:500;color:var(--ink);margin-bottom:1.05em;text-wrap:pretty}
+.card p:last-child{margin-bottom:0}
+.w{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(5px)}
+.play .w{animation:wordIn .95s var(--ease) forwards;animation-delay:var(--d)}
+.skip .w{animation:none!important;opacity:1;transform:none;filter:none}
+@keyframes wordIn{to{opacity:1;transform:none;filter:blur(0)}}
+.nextwrap{margin-top:28px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.ready .nextwrap{opacity:1;transform:none;pointer-events:auto}
+.tapnote{margin-top:14px;font-size:.95rem;font-style:italic;color:var(--ink-soft);opacity:.0;transition:opacity 1s}
+
+/* ---------- Экрани 5: савол ---------- */
+.s5 .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 34%,rgba(255,205,125,.42),transparent 70%)}
+.raysWrap{position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:radial-gradient(circle at 50% 34%,#000 0,transparent 62%);mask-image:radial-gradient(circle at 50% 34%,#000 0,transparent 62%)}
+.rays{position:absolute;left:50%;top:34%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;
+  background:repeating-conic-gradient(from 0deg,rgba(255,222,160,.2) 0 5deg,transparent 5deg 15deg);animation:spin 100s linear infinite;will-change:transform}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s5 .inner{position:relative}
+.heartbox{width:clamp(112px,34vw,176px);margin:0 auto 18px;position:relative}
+.bigheart{width:100%;height:auto;display:block;overflow:visible;
+  filter:drop-shadow(0 0 20px rgba(255,196,120,.6)) drop-shadow(0 12px 26px rgba(0,0,0,.45));animation:hb 1.9s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}14%{transform:scale(1.09)}28%{transform:scale(1)}42%{transform:scale(1.06)}70%{transform:scale(1)}}
+.s5 .kicker{color:var(--gold2);font-size:clamp(.95rem,3.9vw,1.15rem);letter-spacing:.22em;line-height:1.5;margin-bottom:16px;text-shadow:0 0 18px rgba(255,200,120,.5)}
+.question{font-style:italic;font-weight:500;font-size:clamp(1.55rem,6.6vw,2.15rem);line-height:1.42;color:#fff3e6;text-shadow:0 2px 20px rgba(0,0,0,.35);max-width:20em;text-wrap:balance}
+.choices{display:flex;flex-direction:column;gap:14px;width:100%;max-width:400px;margin-top:30px;position:relative}
+.choice{position:relative;overflow:hidden;min-height:58px;padding:14px 22px;border-radius:999px;font-size:1.22rem;font-weight:700;letter-spacing:.02em;
+  color:#fff3e6;background:rgba(255,240,225,.09);border:1px solid rgba(240,217,160,.6);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .35s var(--ease),background .35s,box-shadow .35s}
+.choice:hover{transform:translateY(-2px);background:rgba(255,240,225,.17)}
+.choice:active{transform:scale(.97)}
+.choice.yes{color:#4a0f1d;background:linear-gradient(135deg,#fbe7ad,#e2bd72 50%,#c9a45c);border-color:#fff1c8;
+  box-shadow:0 0 0 0 rgba(255,214,150,.6),0 12px 30px rgba(0,0,0,.35);animation:pulse 2.6s ease-in-out infinite}
+.choice.yes::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,150,.55),0 12px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 12px rgba(255,214,150,0),0 12px 30px rgba(0,0,0,.35)}}
+.ask,.answer{width:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .7s ease,transform .7s var(--ease),filter .7s}
+.ask.out{opacity:0;transform:translateY(-18px) scale(.98);filter:blur(8px);pointer-events:none}
+.answer{display:none;text-align:center}
+.answer.show{display:flex;animation:ansIn 1.3s var(--ease) both}
+@keyframes ansIn{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.answer .emo{font-size:2.6rem;margin-bottom:14px;line-height:1}
+.answer .msg{width:100%;padding:clamp(24px,6vw,40px) clamp(20px,5vw,36px)}
+.answer .msg p{color:#fff3e6;font-size:clamp(1.3rem,5.4vw,1.65rem)}
+.answer .sig{font-style:italic;font-weight:600;font-size:clamp(1.5rem,6vw,1.95rem)!important;color:var(--gold2)!important;margin-top:.4em;text-shadow:0 0 22px rgba(255,200,120,.5)}
+.answer .back{margin-top:24px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 1s,transform 1s var(--ease)}
+.answer.ready .back{opacity:1;transform:none;pointer-events:auto}
+.answer .btn{color:#fff3e6;background:rgba(255,240,225,.1);box-shadow:none;border-color:rgba(240,217,160,.7)}
+.answer .btn:hover{background:rgba(255,240,225,.18)}
+.answer .heartbox{width:clamp(96px,28vw,140px)}
+
+/* ---------- Мусиқӣ ва нуқтаҳо ---------- */
+.sndwrap{position:fixed;z-index:8;top:calc(env(safe-area-inset-top) + 18px);right:20px;display:flex;align-items:center;gap:10px}
+.snd{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--wine);
+  background:rgba(255,250,244,.7);border:1px solid rgba(201,164,92,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px rgba(109,26,44,.2);transition:transform .3s,background .5s,color .5s}
+.snd:active{transform:scale(.92)}
+body.night .snd{color:var(--gold2);background:rgba(60,8,20,.55)}
+.snd svg{width:22px;height:22px}
+.snd .eq{display:none;gap:3px;align-items:flex-end;height:18px}
+.snd .eq i{width:3px;border-radius:2px;background:currentColor;animation:eq 1s ease-in-out infinite alternate}
+.snd .eq i:nth-child(1){height:8px}.snd .eq i:nth-child(2){height:16px;animation-delay:.25s}.snd .eq i:nth-child(3){height:11px;animation-delay:.5s}
+@keyframes eq{from{transform:scaleY(.35);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.snd.on .note{display:none}.snd.on .eq{display:flex}
+.snd-hint{font-size:1rem;font-style:italic;font-weight:600;color:var(--wine);padding:7px 14px;border-radius:999px;background:rgba(255,250,244,.78);border:1px solid rgba(201,164,92,.6);
+  animation:hint 2.4s ease-in-out infinite;transition:opacity .6s}
+.snd-hint.hide{opacity:0;pointer-events:none;animation:none}
+@keyframes hint{50%{transform:translateX(-4px);box-shadow:0 0 16px rgba(240,217,160,.9)}}
+.dots{position:fixed;z-index:8;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:flex;justify-content:center;gap:9px;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(201,164,92,.38);transition:all .8s var(--ease)}
+.dots i.on{width:24px;border-radius:4px;background:var(--gold)}
+body.night .dots i.on{background:var(--gold2)}
+noscript{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#fbf3e9;color:#6d1a2c;padding:30px;text-align:center;font:600 1.4rem Georgia,serif}
+
+@media (max-height:660px){
+  .name{font-size:2.6rem}.lead{margin-bottom:16px;font-size:1.2rem}.envelope{margin-bottom:18px}
+  .heartbox{width:96px;margin-bottom:10px}.choices{margin-top:20px;gap:10px}.choice{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bokeh i,.rays,.seal,.env-glow,.btn::after,.choice.yes::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<noscript>Барои дидани ин мактуб JavaScript-ро фаъол кунед.</noscript>
+
+<!-- Тасвирҳои умумӣ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="hGrad" cx=".35" cy=".28" r=".85">
+      <stop offset="0" stop-color="#f06a86"/><stop offset=".45" stop-color="#bd2543"/><stop offset="1" stop-color="#6a1226"/>
+    </radialGradient>
+    <linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbeab5"/><stop offset=".5" stop-color="#c9a45c"/><stop offset="1" stop-color="#f3dc9b"/>
+    </linearGradient>
+    <symbol id="hrt" viewBox="0 0 100 92"><path fill="currentColor" d="M50 88C20 64 4 44 4 26 4 12 15 3 28 3c9 0 18 5 22 14C54 8 63 3 72 3c13 0 24 9 24 23 0 18-16 38-46 62z"/></symbol>
+    <symbol id="hg" viewBox="-6 -6 112 104">
+      <path d="M50 88C20 64 4 44 4 26 4 12 15 3 28 3c9 0 18 5 22 14C54 8 63 3 72 3c13 0 24 9 24 23 0 18-16 38-46 62z" fill="url(#hGrad)" stroke="url(#gGrad)" stroke-width="2.2"/>
+      <path d="M17 24c0-7 5-13 12-13" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+      <text x="50" y="52" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-style="italic" font-weight="600" font-size="26" fill="url(#gGrad)">М · И</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg bg-day"></div>
+<div class="bg bg-night"></div>
+<div class="bokeh" aria-hidden="true"></div>
+<div class="grain"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<div class="frame"></div>
+<div id="flash"></div>
+
+<div class="sndwrap">
+  <span class="snd-hint" id="hint">Мусиқиро фаъол кунед</span>
+  <button class="snd" id="snd" aria-label="Мусиқӣ: фаъол / хомӯш" aria-pressed="false">
+    <svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M3 3l18 18" stroke-width="1.6"/></svg>
+    <span class="eq"><i></i><i></i><i></i></span>
+  </button>
+</div>
+
+<main>
+<!-- ЭКРАНИ 1 -->
+<section class="screen active" id="s1">
+  <div class="inner">
+    <h1 class="name rise" style="--i:0">Марҷона…</h1>
+    <div class="envelope rise" id="env" style="--i:1" role="img" aria-label="Мактуб">
+      <div class="env-glow"></div>
+      <div class="env-back"></div>
+      <div class="env-letter"><b></b><svg><use href="#hrt"/></svg><span></span><span></span></div>
+      <div class="pk"><i class="l"></i><i class="r"></i><i class="b"></i></div>
+      <div class="env-flap"></div>
+      <div class="seal"><svg viewBox="0 0 100 92"><use href="#hrt"/></svg></div>
+    </div>
+    <p class="lead rise" style="--i:2">Барои ту як чизе дорам, ки мехоҳам аз таҳти дил бигӯям… ❤️</p>
+    <button class="btn rise" id="open" style="--i:3">Кушодани мактуб</button>
+  </div>
+</section>
+
+<!-- ЭКРАНИ 2 -->
+<section class="screen" id="s2">
+  <div class="inner">
+    <div class="kicker rise" style="--i:0">Суханҳои аз дил</div>
+    <div class="orn rise" style="--i:0"><i></i><svg><use href="#hrt"/></svg><i></i></div>
+    <div class="card rise" style="--i:1">
+      <p class="rv">Марҷона, шояд ин танҳо як саҳифаи интернетӣ бошад, аммо ҳар як сухани дар ин ҷо навишташуда аз як нияти самимӣ сарчашма мегирад.</p>
+      <p class="rv">Ман намехоҳам бо суханҳои зиёд худро нишон диҳам. Мехоҳам бо рафтор, эҳтиром ва масъулиятам ниятҳои худро исбот кунам.</p>
+    </div>
+    <div class="nextwrap"><button class="btn" data-next>Идома</button></div>
+  </div>
+</section>
+
+<!-- ЭКРАНИ 3 -->
+<section class="screen" id="s3">
+  <div class="inner">
+    <div class="kicker rise" style="--i:0">Ояндаи мо</div>
+    <div class="orn rise" style="--i:0"><i></i><svg><use href="#hrt"/></svg><i></i></div>
+    <div class="card rise" style="--i:1">
+      <p class="rv">Ман медонам, ки зиндагии оилавӣ танҳо аз рӯзҳои хуш иборат нест.</p>
+      <p class="rv">Дар он ҳам хурсандӣ ҳасту ҳам душворӣ. Аммо мехоҳам дар ҳар ҳолат паҳлӯи ту бошам, туро эҳтиром кунам, дастгирӣ намоям ва якҷоя бо ту ояндаи зебое созам.</p>
+      <p class="rv">Бароям муҳим аст, ки дар паҳлӯям худро ором, қадрдонӣ ва хушбахт ҳис кунӣ.</p>
+    </div>
+    <div class="nextwrap"><button class="btn" data-next>Идома</button></div>
+  </div>
+</section>
+
+<!-- ЭКРАНИ 4 -->
+<section class="screen" id="s4">
+  <div class="inner">
+    <div class="kicker rise" style="--i:0">Эҳтиром ба оила</div>
+    <div class="orn rise" style="--i:0"><i></i><svg><use href="#hrt"/></svg><i></i></div>
+    <div class="card rise" style="--i:1">
+      <p class="rv">Ман медонам, ки розигии ту ва дуои падару модарат барои чунин қарори муҳим бисёр арзиш дорад.</p>
+      <p class="rv">Ман ба ту ва аҳли оилаат эҳтироми самимӣ дорам.</p>
+      <p class="rv">Нияти ман ҷиддӣ аст. Мехоҳам бо роҳи дуруст, бо эҳтиром ва розигии шумоён ин қадамро гузорам.</p>
+    </div>
+    <div class="nextwrap"><button class="btn" data-next>Идома</button></div>
+  </div>
+</section>
+
+<!-- ЭКРАНИ 5 -->
+<section class="screen s5" id="s5">
+  <div class="glow"></div>
+  <div class="raysWrap"><div class="rays"></div></div>
+  <div class="inner">
+
+    <div class="ask" id="ask">
+      <div class="heartbox rise" style="--i:0"><svg class="bigheart" viewBox="-6 -6 112 104"><use href="#hg"/></svg></div>
+      <div class="kicker rise" style="--i:1">МАРҶОНА, ЯК САВОЛ ДОРАМ…</div>
+      <h2 class="question rise" style="--i:2">Оё иҷозат медиҳӣ, ки ман туро ҳамсафари зиндагии худ интихоб кунам ва якҷоя ояндаи зебое бисозем?</h2>
+      <div class="choices rise" style="--i:4">
+        <button class="choice yes" data-ans="yes">❤️ Бале, розӣ ҳастам</button>
+        <button class="choice" data-ans="time">🌸 Ба ман каме вақт лозим аст</button>
+        <button class="choice" data-ans="no">🤍 Ҳоло омода нестам</button>
+      </div>
+    </div>
+
+    <div class="answer" id="ans-yes">
+      <div class="heartbox"><svg class="bigheart" viewBox="-6 -6 112 104"><use href="#hg"/></svg></div>
+      <div class="card msg">
+        <p class="rv">Марҷона, ташаккур барои боварӣ ва розигият! ❤️</p>
+        <p class="rv">Умедворам, ки ин қадами аввал ба сӯи зиндагии пур аз меҳру муҳаббат, эҳтиром ва хушбахтӣ бошад.</p>
+        <p class="rv sig">Бо эҳтиром, Иброҳим ❤️</p>
+      </div>
+    </div>
+
+    <div class="answer" id="ans-time">
+      <div class="emo">🌸</div>
+      <div class="card msg">
+        <p class="rv">Ман туро мефаҳмам, Марҷона. Барои чунин қарори муҳим шитоб кардан лозим нест. Ман фикру эҳсосоти туро эҳтиром мекунам.</p>
+      </div>
+      <div class="back"><button class="btn" data-back>Бозгашт ба савол</button></div>
+    </div>
+
+    <div class="answer" id="ans-no">
+      <div class="emo">🤍</div>
+      <div class="card msg">
+        <p class="rv">Ташаккур, ки самимона фикратро баён кардӣ. Ман қарори туро эҳтиром мекунам ва ба ту танҳо хушбахтӣ мехоҳам.</p>
+      </div>
+      <div class="back"><button class="btn" data-back>Бозгашт ба савол</button></div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var rand=function(a,b){return a+Math.random()*(b-a)};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var small=Math.min(window.innerWidth,window.innerHeight)<700;
+
+/* ================== Боке ================== */
+(function(){
+  var box=$('.bokeh'),n=small?9:14;
+  for(var i=0;i<n;i++){
+    var e=document.createElement('i'),s=rand(40,150);
+    e.style.cssText='width:'+s+'px;height:'+s+'px;left:'+rand(-5,100)+'%;top:'+rand(-5,100)+'%;--t:'+rand(7,15)+'s;--dx:'+rand(-40,40)+'px;--dy:'+rand(-60,60)+'px;opacity:'+rand(.2,.55);
+    box.appendChild(e);
+  }
+})();
+
+/* ================== Эффектҳо: гулбарг, дил, дурахш ================== */
+var FX=(function(){
+  var cv=$('#fx'),ctx=cv.getContext('2d'),W=0,H=0,parts=[],night=false,celebrate=false;
+  var last=performance.now(),heartT=0,running=true;
+  var DAY=['#e9a8b0','#d97c8d','#b93d55','#f4c9cd','#a52c46','#f0b7bd'];
+  var NIGHT=['#d23a5a','#a81f3b','#e66a83','#f5d08a','#ffdbe0','#8e1730'];
+  function resize(){
+    var d=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  }
+  window.addEventListener('resize',resize);resize();
+  function pal(){return night?NIGHT:DAY}
+  function targetPetals(){
+    if(reduce)return 6;
+    var b=small?20:32;
+    return celebrate?Math.round(b*2.6):(night?Math.round(b*1.5):b);
+  }
+  function mkPetal(initial){
+    var P=pal();
+    return {t:'p',amb:true,x:rand(-20,W+20),y:initial?rand(-H*.1,H):rand(-60,-12),
+      vx:rand(-.25,.25),vy:rand(.35,.95),ph:rand(0,6.28),sp:rand(.012,.03),
+      rot:rand(0,6.28),vr:rand(-.03,.03),fl:rand(0,6.28),fs:rand(.02,.05),
+      s:rand(6.5,14)*(small?.85:1),c1:P[(Math.random()*P.length)|0],a:rand(.55,.9)};
+  }
+  function mkHeart(){
+    var P=pal();
+    return {t:'h',x:rand(20,W-20),y:H+24,vy:-rand(.45,1),ph:rand(0,6.28),sp:rand(.012,.025),
+      s:rand(4.5,11),c1:night?(Math.random()<.5?'#ffb3c0':'#f6d78e'):(Math.random()<.5?'#e07a8c':'#c23a55'),a:0,amb:false,H0:H+24};
+  }
+  function mkSpark(){
+    return {t:'s',x:rand(0,W),y:rand(0,H),s:rand(3,8),ph:rand(0,6.28),sp:rand(.02,.05)};
+  }
+  var i;for(i=0;i<targetPetals();i++)parts.push(mkPetal(true));
+  for(i=0;i<(small?12:20);i++)parts.push(mkSpark());
+
+  function petalPath(s){
+    ctx.beginPath();ctx.moveTo(0,-s);
+    ctx.bezierCurveTo(s*.95,-s*.55,s*.8,s*.55,0,s);
+    ctx.bezierCurveTo(-s*.8,s*.55,-s*.95,-s*.55,0,-s);
+    ctx.closePath();
+  }
+  function heartPath(s){
+    ctx.beginPath();ctx.moveTo(0,-s*.35);
+    ctx.bezierCurveTo(0,-s*.95,-s,-s*.95,-s,-s*.25);
+    ctx.bezierCurveTo(-s,s*.35,-s*.2,s*.65,0,s);
+    ctx.bezierCurveTo(s*.2,s*.65,s,s*.35,s,-s*.25);
+    ctx.bezierCurveTo(s,-s*.95,0,-s*.95,0,-s*.35);
+    ctx.closePath();
+  }
+  function drawPetal(p,al){
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+    ctx.scale(1,.3+.7*Math.abs(Math.cos(p.fl)));
+    ctx.globalAlpha=al;ctx.fillStyle=p.c1;petalPath(p.s);ctx.fill();
+    ctx.globalAlpha=al*.35;ctx.fillStyle='#fff';ctx.save();ctx.translate(0,-p.s*.12);ctx.scale(.45,.55);petalPath(p.s);ctx.fill();ctx.restore();
+    ctx.restore();
+  }
+  function drawHeart(p,al){
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(p.ph)*.25);
+    ctx.globalAlpha=al*.35;ctx.fillStyle=p.c1;heartPath(p.s*1.7);ctx.fill();
+    ctx.globalAlpha=al;heartPath(p.s);ctx.fill();
+    ctx.restore();
+  }
+  function drawSpark(p){
+    var a=(Math.sin(p.ph)+1)/2;a=a*a*(night?.95:.8);
+    if(a<.03)return;
+    ctx.save();ctx.translate(p.x,p.y);ctx.globalAlpha=a;ctx.fillStyle=night?'#ffe7b0':'#d4af5f';
+    var s=p.s;ctx.beginPath();
+    ctx.moveTo(0,-s);ctx.quadraticCurveTo(s*.12,-s*.12,s,0);ctx.quadraticCurveTo(s*.12,s*.12,0,s);
+    ctx.quadraticCurveTo(-s*.12,s*.12,-s,0);ctx.quadraticCurveTo(-s*.12,-s*.12,0,-s);ctx.fill();
+    ctx.restore();
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!running)return;
+    var dt=Math.min((now-last)/16.67,3);last=now;
+    ctx.clearRect(0,0,W,H);
+    /* ҳисоби гулбаргҳои муҳит */
+    var amb=0,k;
+    for(k=0;k<parts.length;k++)if(parts[k].t==='p'&&parts[k].amb)amb++;
+    var tgt=targetPetals();
+    if(amb<tgt&&Math.random()<.2){parts.push(mkPetal(false));}
+    /* дилҳои шинокунанда */
+    heartT+=dt*16.67;
+    var every=night?(celebrate?420:850):1700;
+    if(!reduce&&heartT>every){heartT=0;parts.push(mkHeart());}
+    for(k=parts.length-1;k>=0;k--){
+      var p=parts[k];
+      if(p.t==='s'){p.ph+=p.sp*dt;drawSpark(p);continue}
+      if(p.t==='h'){
+        p.y+=p.vy*dt;p.ph+=p.sp*dt;p.x+=Math.sin(p.ph*3)*.35*dt;
+        var pr=(p.H0-p.y)/(p.H0+40);
+        if(pr>=1){parts.splice(k,1);continue}
+        drawHeart(p,Math.sin(Math.PI*Math.max(0,pr))*.8);continue;
+      }
+      if(p.amb){
+        p.y+=p.vy*dt;p.ph+=p.sp*dt;p.x+=(Math.sin(p.ph)*.55+p.vx)*dt;p.rot+=p.vr*dt;p.fl+=p.fs*dt;
+        if(p.y>H+30){
+          if(amb>tgt){parts.splice(k,1);amb--;continue}
+          p.y=-30;p.x=rand(-20,W+20);p.c1=pal()[(Math.random()*pal().length)|0];
+        }
+        drawPetal(p,p.a);
+      }else{
+        /* тарканда */
+        p.vx*=Math.pow(.985,dt);p.vy=p.vy*Math.pow(.985,dt)+.05*dt;
+        p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;p.fl+=p.fs*dt;p.life-=dt;
+        if(p.life<=0||p.y>H+40){parts.splice(k,1);continue}
+        var al=Math.min(1,p.life/50)*(p.a||1);
+        if(p.t==='p')drawPetal(p,al);else{p.ph+=.05*dt;drawHeart(p,al)}
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',function(){running=!document.hidden;last=performance.now()});
+
+  function burst(x,y,n){
+    if(reduce)n=Math.round(n/3);
+    var P=NIGHT;
+    for(var i=0;i<n;i++){
+      var a=rand(0,6.283),sp=rand(2,9.5)*(small?.85:1),isH=Math.random()<.32;
+      var o={amb:false,x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rand(1,3.5),ph:rand(0,6.28),
+        rot:rand(0,6.28),vr:rand(-.12,.12),fl:rand(0,6.28),fs:rand(.05,.12),life:rand(150,300),a:1};
+      if(isH){o.t='h';o.s=rand(5,12);o.c1=Math.random()<.5?'#ff9fb2':'#f6d78e'}
+      else{o.t='p';o.s=rand(7,15)*(small?.85:1);o.c1=P[(Math.random()*P.length)|0]}
+      parts.push(o);
+    }
+  }
+  return {
+    setNight:function(v){night=v},
+    setCelebrate:function(v){celebrate=v},
+    burst:burst,
+    W:function(){return W},H:function(){return H}
+  };
+})();
+
+/* ================== Мусиқии ором (синтезатор) ================== */
+var Music=(function(){
+  var ctx=null,master,bus,timer=null,playing=false,nextT=0,step=0,E=.6;
+  var CH=[[45,57,60,64],[41,57,60,65],[48,60,64,67],[43,59,62,67]];
+  var MEL=[76,77,79,74,72,72,76,71];
+  var PAT=[[0,1,2,3,2,1,2,1],[0,1,2,3,2,3,2,1]];
+  function mtof(m){return 440*Math.pow(2,(m-69)/12)}
+  function impulse(sec,decay){
+    var rate=ctx.sampleRate,len=rate*sec|0,b=ctx.createBuffer(2,len,rate);
+    for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}
+    return b;
+  }
+  function init(){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    ctx=new AC();
+    master=ctx.createGain();master.gain.value=0;
+    var comp=ctx.createDynamicsCompressor();
+    bus=ctx.createGain();
+    var dry=ctx.createGain();dry.gain.value=.75;
+    var wet=ctx.createGain();wet.gain.value=.6;
+    var conv=ctx.createConvolver();conv.buffer=impulse(3.4,2.3);
+    bus.connect(dry);bus.connect(conv);conv.connect(wet);dry.connect(master);wet.connect(master);
+    master.connect(comp);comp.connect(ctx.destination);
+    return true;
+  }
+  function env(g,t,a,peak,dur,rel){
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(peak,t+a);
+    g.gain.setValueAtTime(peak,t+Math.max(a,dur-rel));
+    g.gain.linearRampToValueAtTime(0.0001,t+dur);
+  }
+  function pad(m,t,dur){
+    var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=950;lp.Q.value=.3;
+    var g=ctx.createGain();env(g,t,1.4,.05,dur+1.2,2.2);
+    lp.connect(g);g.connect(bus);
+    [-7,0,7].forEach(function(dt){
+      var o=ctx.createOscillator();o.type='triangle';o.frequency.value=mtof(m);o.detune.value=dt;
+      o.connect(lp);o.start(t);o.stop(t+dur+1.3);
+    });
+  }
+  function bell(m,t,peak,len){
+    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(peak,t+.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+    var out=g;
+    if(ctx.createStereoPanner){var pn=ctx.createStereoPanner();pn.pan.value=rand(-.45,.45);g.connect(pn);out=pn}
+    out.connect(bus);
+    var o1=ctx.createOscillator();o1.type='sine';o1.frequency.value=mtof(m);
+    var o2=ctx.createOscillator();o2.type='sine';o2.frequency.value=mtof(m)*2.005;
+    var g2=ctx.createGain();g2.gain.value=.22;
+    o1.connect(g);o2.connect(g2);g2.connect(g);
+    o1.start(t);o2.start(t);o1.stop(t+len+.1);o2.stop(t+len+.1);
+  }
+  function bass(m,t,dur){
+    var g=ctx.createGain();env(g,t,.5,.16,dur,1.6);g.connect(bus);
+    var o=ctx.createOscillator();o.type='sine';o.frequency.value=mtof(m);o.connect(g);o.start(t);o.stop(t+dur+.1);
+  }
+  function sched(s,t){
+    var bar=Math.floor(s/8),bs=s%8,ch=CH[bar%4];
+    if(bs===0){
+      pad(ch[1],t,E*8);pad(ch[2],t,E*8);pad(ch[3],t,E*8);bass(ch[0],t,E*7);
+      bell(MEL[bar%8],t,.09,3.6);
+    }
+    if(bs===5&&bar%2===1)bell(MEL[(bar+3)%8]-0,t,.05,2.4);
+    var notes=[ch[1]+12,ch[2]+12,ch[3]+12,ch[2]+24];
+    var idx=PAT[bar%2][bs];
+    bell(notes[idx],t,.075,2.4);
+  }
+  function tick(){
+    while(nextT<ctx.currentTime+1.3){sched(step,nextT);nextT+=E;step++}
+  }
+  function start(){
+    if(!ctx&&!init())return false;
+    if(ctx.resume)ctx.resume();
+    playing=true;
+    var t=ctx.currentTime;
+    master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);
+    master.gain.linearRampToValueAtTime(.95,t+2.2);
+    nextT=t+.15;step=0;
+    clearInterval(timer);tick();timer=setInterval(tick,250);
+    return true;
+  }
+  function stop(){
+    if(!ctx)return;
+    playing=false;
+    var t=ctx.currentTime;
+    master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);
+    master.gain.linearRampToValueAtTime(0,t+1);
+    setTimeout(function(){if(!playing){clearInterval(timer);timer=null}},1200);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx)return;
+    if(document.hidden){if(playing&&ctx.suspend)ctx.suspend()}
+    else if(playing&&ctx.resume)ctx.resume();
+  });
+  return {start:start,stop:stop,isPlaying:function(){return playing}};
+})();
+
+var sndBtn=$('#snd'),hint=$('#hint');
+function hideHint(){hint.classList.add('hide')}
+sndBtn.addEventListener('click',function(){
+  hideHint();
+  if(Music.isPlaying()){Music.stop();sndBtn.classList.remove('on');sndBtn.setAttribute('aria-pressed','false')}
+  else if(Music.start()){sndBtn.classList.add('on');sndBtn.setAttribute('aria-pressed','true')}
+});
+
+/* ================== Намоиши матн калима ба калима ================== */
+function prep(root){
+  var d=0;
+  $$('.rv',root).forEach(function(p){
+    var words=p.textContent.replace(/\s+/g,' ').trim().split(' ');
+    p.textContent='';
+    words.forEach(function(w,i){
+      var s=document.createElement('span');s.className='w';s.textContent=w;
+      s.style.setProperty('--d',d.toFixed(2)+'s');
+      p.appendChild(s);
+      if(i<words.length-1)p.appendChild(document.createTextNode(' '));
+      d+=.075+(/[.,!…]$/.test(w)?.16:0);
+    });
+    d+=.45;
+  });
+  root._total=d+.9;
+}
+function reveal(root,flagEl){
+  root.classList.add('play');
+  clearTimeout(root._t);
+  root._t=setTimeout(function(){root.classList.add('done');flagEl.classList.add('ready')},root._total*1000);
+  if(!root._skipBound){
+    root._skipBound=true;
+    root.addEventListener('click',function(){
+      if(root.classList.contains('done'))return;
+      clearTimeout(root._t);root.classList.add('skip','done');flagEl.classList.add('ready');
+    });
+  }
+}
+$$('.card').forEach(prep);
+
+/* ================== Гузариш байни экранҳо ================== */
+var screens=$$('.screen'),dots=$$('#dots i'),cur=0,busy=false,flash=$('#flash');
+function go(n){
+  if(busy||n===cur)return;busy=true;
+  flash.classList.remove('on');void flash.offsetWidth;flash.classList.add('on');
+  screens[cur].classList.remove('active');
+  cur=n;screens[n].classList.add('active');
+  dots.forEach(function(d,i){d.classList.toggle('on',i===n)});
+  var isNight=(n===4);
+  document.body.classList.toggle('night',isNight);FX.setNight(isNight);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',isNight?'#3a0b16':'#f6e6da');
+  hideHint();
+  var scr=screens[n];scr.scrollTop=0;
+  if(n>=1&&n<=3){
+    var card=$('.card',scr);
+    setTimeout(function(){reveal(card,scr)},1500);
+  }
+  if(n===4){
+    setTimeout(function(){FX.burst(FX.W()/2,FX.H()*.3,26)},1700);
+  }
+  setTimeout(function(){busy=false},1900);
+}
+
+/* Экрани 1 */
+var env=$('#env'),openBtn=$('#open');
+function openLetter(){
+  if(openBtn.disabled)return;
+  openBtn.disabled=true;env.classList.add('open');hideHint();
+  var r=env.getBoundingClientRect();
+  setTimeout(function(){FX.burst(r.left+r.width/2,r.top+r.height*.2,34)},500);
+  setTimeout(function(){go(1)},2900);
+}
+openBtn.addEventListener('click',openLetter);
+env.addEventListener('click',openLetter);
+
+/* Тугмаҳои «Идома» */
+$$('[data-next]').forEach(function(b){
+  b.addEventListener('click',function(){go(cur+1)});
+});
+
+/* Экрани 5: ҷавобҳо */
+var ask=$('#ask'),answers={yes:$('#ans-yes'),time:$('#ans-time'),no:$('#ans-no')},activeAns=null;
+Object.keys(answers).forEach(function(k){prep(answers[k])});
+/* WhatsApp: чати рақами +1 720 270 4949 бо матни тайёр кушода мешавад.
+   Тугмаи Send-ро Марҷона худаш пахш мекунад. */
+var WA_PHONE='17202704949';
+var WA_TEXT='Марҷона тугмаи "Бале, розӣ ҳастам"-ро пахш кард ❤️';
+var waOpened=false;
+function openWhatsApp(){
+  if(waOpened)return;
+  waOpened=true;
+  var url='https://wa.me/'+WA_PHONE+'?text='+encodeURIComponent(WA_TEXT);
+  var w=null;
+  try{w=window.open(url,'_blank','noopener')}catch(e){}
+  if(!w)window.location.href=url;
+}
+function showAnswer(k){
+  if(activeAns)return;activeAns=k;
+  if(k==='yes')openWhatsApp();
+  ask.classList.add('out');
+  var box=answers[k];
+  if(k==='yes'){
+    var cx=FX.W()/2,cy=FX.H()*.32;
+    FX.burst(cx,cy,110);
+    setTimeout(function(){FX.burst(FX.W()*.2,FX.H()*.55,50)},450);
+    setTimeout(function(){FX.burst(FX.W()*.8,FX.H()*.5,50)},800);
+    setTimeout(function(){FX.burst(cx,FX.H()*.4,70)},1300);
+    FX.setCelebrate(true);
+  }else{
+    FX.burst(FX.W()/2,FX.H()*.3,k==='time'?18:8);
+  }
+  setTimeout(function(){
+    ask.style.display='none';
+    box.classList.add('show');
+    screens[4].scrollTop=0;
+    setTimeout(function(){reveal(box,box)},900);
+  },750);
+}
+$$('[data-ans]').forEach(function(b){
+   var answerType=b.getAttribute('data-ans');
+
+   if(answerType==='yes'){
+     b.addEventListener('click',function(){showAnswer('yes')});
+     return;
+   }
+
+   // Вариантҳои 2 ва 3 аз курсор ё ламс мегурезанд ва интихоб намешаванд.
+   b.setAttribute('aria-disabled','true');
+   b.setAttribute('tabindex','-1');
+
+   function escapeButton(ev){
+     if(ev){
+       ev.preventDefault();
+       ev.stopPropagation();
+     }
+
+     var pad=16;
+     var maxX=Math.max(pad,window.innerWidth-b.offsetWidth-pad);
+     var maxY=Math.max(pad,window.innerHeight-b.offsetHeight-pad);
+     var x=pad+Math.random()*(maxX-pad);
+     var y=pad+Math.random()*(maxY-pad);
+
+     b.style.position='fixed';
+     b.style.left=x+'px';
+     b.style.top=y+'px';
+     b.style.width=Math.min(400,window.innerWidth-48)+'px';
+     b.style.zIndex='20';
+   }
+
+   b.addEventListener('pointerenter',escapeButton);
+   b.addEventListener('touchstart',escapeButton,{passive:false});
+   b.addEventListener('click',escapeButton);
+   b.addEventListener('keydown',function(ev){
+     if(ev.key==='Enter'||ev.key===' '){escapeButton(ev);}
+   });
+});
+$$('[data-back]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var box=answers[activeAns];if(!box)return;
+    box.style.transition='opacity .6s';box.style.opacity='0';
+    setTimeout(function(){
+      box.classList.remove('show','ready','play','skip','done');box.style.opacity='';box.style.transition='';
+      $$('.card',box).forEach(function(c){c.classList.remove('play','skip','done')});
+      clearTimeout(box._t);
+      ask.style.display='';void ask.offsetWidth;ask.classList.remove('out');
+      activeAns=null;
+    },650);
+  });
+});
+})();
+</script>
+</body>
+</html>
